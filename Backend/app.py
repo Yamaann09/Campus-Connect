@@ -27,9 +27,11 @@ def add_cors_headers(response):
     return response
 
 
-@app.route("/api/<path:_path>", methods=["OPTIONS"])
-def api_options(_path):
-    return "", 204
+@app.route("/api/<path:_path>", methods=["GET", "POST", "OPTIONS"])
+def unknown_api_route(_path):
+    if request.method == "OPTIONS":
+        return "", 204
+    return jsonify(error="Route not found"), 404
 
 
 @app.errorhandler(405)
@@ -40,8 +42,9 @@ def method_not_allowed(error):
 
 
 @app.errorhandler(404)
-def route_not_found(_error):
-    return jsonify(error="Route not found"), 404
+def route_not_found(error):
+    """Keep unknown routes as real 404 responses instead of successful JSON."""
+    return jsonify(error="Route not found"), error.code or 404
 
 
 @app.get("/health")
