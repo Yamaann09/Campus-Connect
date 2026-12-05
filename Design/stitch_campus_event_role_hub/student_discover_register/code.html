@@ -1,0 +1,525 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CampusPulse — Student Discover &amp; Register</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#FD761A',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#0037B0',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D4ED8',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#9D4300',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FD761A',
+        'light-on-secondary-container': '#1A1B23',
+        'light-tertiary': '#7F2500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#A73400',
+        'light-on-tertiary-container': '#FFC9B7',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#1A1B23',
+        'light-surface': '#F8FAFC',
+        'light-surface-dim': '#D9D9E5',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F2FE',
+        'light-surface-container': '#EDEDF9',
+        'light-surface-container-high': '#E8E7F3',
+        'light-surface-container-highest': '#E2E1ED',
+        'light-on-surface': '#1A1B23',
+        'light-surface-variant': '#E0E1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#747686',
+        'light-outline-variant': '#C4C5D7',
+        'light-inverse-surface': '#2E3039',
+        'light-inverse-on-surface': '#F0F0FB',
+        'light-inverse-primary': '#B7C4FF',
+        'dark-primary': '#B7C4FF',
+        'dark-on-primary': '#002682',
+        'dark-primary-container': '#1D4ED8',
+        'dark-on-primary-container': '#CAD3FF',
+        'dark-secondary': '#FFB690',
+        'dark-on-secondary': '#552100',
+        'dark-secondary-container': '#EC6A06',
+        'dark-on-secondary-container': '#421800',
+        'dark-tertiary': '#FFB59C',
+        'dark-on-tertiary': '#5C1900',
+        'dark-tertiary-container': '#A73400',
+        'dark-on-tertiary-container': '#FFC9B7',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#11131B',
+        'dark-on-background': '#E2E1ED',
+        'dark-surface': '#11131B',
+        'dark-surface-dim': '#11131B',
+        'dark-surface-bright': '#373942',
+        'dark-surface-container-lowest': '#0C0E16',
+        'dark-surface-container-low': '#1A1B23',
+        'dark-surface-container': '#1E1F27',
+        'dark-surface-container-high': '#282932',
+        'dark-surface-container-highest': '#33343D',
+        'dark-on-surface': '#E2E1ED',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C4C5D7',
+        'dark-outline': '#8E90A0',
+        'dark-outline-variant': '#434655',
+        'dark-inverse-surface': '#E2E1ED',
+        'dark-inverse-on-surface': '#2E3039',
+        'dark-inverse-primary': '#2151DA',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.015em', fontWeight: '700' }],
+        'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '-0.01em', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.01em', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0em', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.03em', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Top Navbar -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b-2 border-light-on-surface">
+      <div class="max-w-[1280px] mx-auto px-page-margin py-3 flex items-center justify-between gap-gutter-md">
+        <!-- Left Corner: Brand + Database ID Dropdown -->
+        <div class="flex items-center gap-gutter-lg">
+          <a href="StudentEvents.html" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded">
+            <span class="w-9 h-9 rounded bg-light-primary text-light-on-primary border-2 border-light-on-surface shadow-[2px_2px_0px_0px_#1A1B23] flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bolt</span>
+            </span>
+            <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">CampusPulse</span>
+          </a>
+
+          <div class="hidden sm:flex items-center gap-gutter-sm pl-gutter-md border-l-2 border-light-outline-variant">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-on-success-container border border-success">
+              <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">DB Live</span>
+            </span>
+            <label data-component-id="select-native-id" data-component-type="select" data-component-variant="native" class="flex items-center gap-gutter-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant sr-only">Database ID</span>
+              <select id="db-id-select" aria-label="Select User UUID" class="rounded bg-light-surface-container-low text-light-on-surface border-2 border-light-on-surface px-gutter-md py-1.5 pr-8 font-mono text-mono-sm shadow-[2px_2px_0px_0px_#1A1B23] focus:outline-none focus:ring-2 focus:ring-light-primary">
+                <option value="a1b2c3d4-8f1a-4b2c-9d3e-0001" data-email="maya.lin@campus.edu" data-streak="5" selected>a1b2c3d4 · maya.lin@campus.edu</option>
+                <option value="b2c3d4e5-9a2b-4c3d-8e4f-0002" data-email="devon.patel@campus.edu" data-streak="3">b2c3d4e5 · devon.patel@campus.edu</option>
+                <option value="c3d4e5f6-0b3c-4d4e-7f5a-0003" data-email="chloe.park@campus.edu" data-streak="7">c3d4e5f6 · chloe.park@campus.edu</option>
+                <option value="d4e5f6a7-1c4d-4e5f-6a6b-0004" data-email="leo.vance@campus.edu" data-streak="2">d4e5f6a7 · leo.vance@campus.edu</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <!-- Right Corner: Role Switcher Dropdown -->
+        <div class="flex items-center gap-gutter-md">
+          <span data-design-text-token="label-md" class="hidden md:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant font-label text-label-md">
+            <span class="material-symbols-outlined text-[16px] text-light-primary" aria-hidden="true">school</span>
+            <span>Student View</span>
+          </span>
+          <label data-component-id="select-native" data-component-type="select" data-component-variant="native" class="flex items-center gap-gutter-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Role</span>
+            <select id="role-switcher" aria-label="Switch Role" class="rounded bg-light-primary text-light-on-primary border-2 border-light-on-surface px-gutter-md py-1.5 pr-8 font-label text-label-lg shadow-[2px_2px_0px_0px_#1A1B23] focus:outline-none focus:ring-2 focus:ring-light-primary">
+              <option value="student" selected>Student</option>
+              <option value="organizer">Organizer</option>
+              <option value="admin">Admin</option>
+            </select>
+          </label>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Split Workspace -->
+    <main class="flex-1 max-w-[1280px] w-full mx-auto px-page-margin py-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+      <!-- Left Sticky Rail: Student Pulse, Streak & Filters -->
+      <aside class="lg:col-span-4 xl:col-span-3 flex flex-col gap-gutter-lg lg:sticky lg:top-24">
+        <!-- Retention Streak Card -->
+        <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border-2 border-light-on-surface rounded-md p-gutter-lg shadow-[4px_4px_0px_0px_#1A1B23] flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-on-surface-variant">Active Student</span>
+            <div>
+              <span id="streak-pill" data-design-text-token="label-md" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-accent text-light-on-secondary-container border border-light-on-surface font-label text-label-md tabular-nums">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">local_fire_department</span>
+                <span id="streak-count">5-Wk Streak</span>
+              </span>
+            </div>
+          </div>
+          <div>
+            <h2 id="active-student-name" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface truncate">maya.lin@campus.edu</h2>
+            <p id="active-student-id" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant mt-0.5 truncate">a1b2c3d4-8f1a-4b2c-9d3e-0001</p>
+          </div>
+          <div class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">My Registrations</span>
+            <span id="rsvp-total-badge" data-design-text-token="mono-md" class="font-mono text-mono-md px-2.5 py-0.5 rounded-full bg-light-primary text-light-on-primary border border-light-on-surface tabular-nums">1</span>
+          </div>
+        </section>
+
+        <!-- Category Filters -->
+        <section class="bg-light-surface-container-lowest border-2 border-light-on-surface rounded-md p-gutter-lg shadow-[4px_4px_0px_0px_#1A1B23] flex flex-col gap-gutter-md">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Browse Events</h2>
+          <div id="category-filters" class="flex flex-wrap gap-gutter-sm">
+            <button type="button" data-cat="all" class="cat-chip px-3 py-1.5 rounded-full bg-light-primary text-light-on-primary border-2 border-light-on-surface font-label text-label-md transition-colors duration-state-change">All Events</button>
+            <button type="button" data-cat="tech" class="cat-chip px-3 py-1.5 rounded-full bg-light-surface-container text-light-on-surface border-2 border-light-on-surface hover:bg-light-surface-container-high font-label text-label-md transition-colors duration-state-change">Tech</button>
+            <button type="button" data-cat="music" class="cat-chip px-3 py-1.5 rounded-full bg-light-surface-container text-light-on-surface border-2 border-light-on-surface hover:bg-light-surface-container-high font-label text-label-md transition-colors duration-state-change">Music &amp; Arts</button>
+            <button type="button" data-cat="social" class="cat-chip px-3 py-1.5 rounded-full bg-light-surface-container text-light-on-surface border-2 border-light-on-surface hover:bg-light-surface-container-high font-label text-label-md transition-colors duration-state-change">Food &amp; Social</button>
+          </div>
+        </section>
+
+        <!-- My Registrations (GET /api/me/registrations) -->
+        <section class="bg-light-surface-container-low border-2 border-light-on-surface rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-xs">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">My Registrations</h2>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary">GET /me</span>
+          </div>
+          <ul id="my-schedule-list" class="flex flex-col gap-gutter-sm">
+            <li class="p-2.5 rounded bg-light-surface-container-lowest border border-light-on-surface flex items-center justify-between gap-gutter-sm">
+              <div>
+                <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">QuadFest Music Fair</p>
+                <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">2026-12-04T21:14Z</p>
+              </div>
+              <span class="material-symbols-outlined text-[18px] text-success" aria-hidden="true">check_circle</span>
+            </li>
+          </ul>
+        </section>
+      </aside>
+
+      <!-- Main Event Feed -->
+      <div class="lg:col-span-8 xl:col-span-9 flex flex-col gap-gutter-xl">
+
+        <!-- Featured Campus Spotlight -->
+        <section aria-label="Featured Event" class="bg-light-surface-container-lowest border-2 border-light-on-surface rounded-md overflow-hidden shadow-[5px_5px_0px_0px_#1A1B23] grid grid-cols-1 md:grid-cols-12">
+          <div class="md:col-span-7 relative min-h-[260px]">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBD5EG8GoLm3Tot56JGHXb2Crdh0YBq2PwSeHNwc4ONEGgTYm9-KUUywOl8qCrtmoJTG2VzEbq3aH4s63yEF7_6FPFu7uhAes1-oKNu224ftLWLRpHp4rYvWsYH5YNpMKU4NwGidlH264twyCYEiTHtyKOX4GMimBTi8w8aYOmInh28pY-Y9byZQqRxKWpWLApE8Ehjud_9dsbVEFpvFIpHzzQ6tkraBuM2TplL41WFtwIaWKOiefYI" alt="QuadFest outdoor campus music and food festival at golden hour" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-light-on-surface/85 via-light-on-surface/20 to-transparent flex flex-col justify-end p-gutter-lg">
+              <div class="flex items-center gap-gutter-sm mb-gutter-sm">
+                <span data-design-text-token="label-md" class="px-3 py-1 rounded-full bg-accent text-light-on-secondary-container border border-light-on-surface font-label text-label-md">Featured Tonight</span>
+                <span data-design-text-token="mono-sm" class="px-2.5 py-1 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-on-surface font-mono text-mono-sm tabular-nums">184 / 220 going</span>
+              </div>
+              <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-primary text-balance">QuadFest Fall Music &amp; Food Fair</h1>
+            </div>
+          </div>
+          <div class="md:col-span-5 p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm text-light-primary">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">calendar_today</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Fri, Dec 11 · 5:00 PM</span>
+              </div>
+              <div class="flex items-center gap-gutter-sm text-light-on-surface-variant">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">location_on</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md">Main Campus Quad · Stage A</span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant mt-gutter-xs text-pretty">
+                Live indie student bands, 12 local food trucks, and free campus merch drops for early check-ins.
+              </p>
+            </div>
+            <div class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-success flex items-center gap-1">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">group</span>
+                14 classmates going
+              </span>
+              <button type="button" data-event-id="evt-quadfest" data-event-title="QuadFest Music Fair" data-event-time="Fri · 5:00 PM" data-registered="true" class="rsvp-btn inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2 rounded bg-success-container text-on-success-container border-2 border-success font-label text-label-lg transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="label-lg">Registered</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section Header -->
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div>
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Upcoming Campus Events</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">One-click registration via <span class="font-mono text-mono-sm text-light-primary">POST /api/registrations</span> (201 Created / 409 Conflict).</p>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <span id="api-status-pill" data-design-text-token="mono-sm" class="font-mono text-mono-sm px-3 py-1 rounded-full bg-light-surface-container text-light-primary border border-light-on-surface">GET /api/events · 200 OK</span>
+          </div>
+        </div>
+
+        <!-- Event Discovery Grid -->
+        <div id="events-grid" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+
+          <!-- Card 1: AI Builders Hackathon -->
+          <article data-category="tech" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="event-card h-full bg-light-surface-container-lowest border-2 border-light-on-surface rounded-md overflow-hidden shadow-[4px_4px_0px_0px_#1A1B23] flex flex-col justify-between">
+            <div>
+              <div class="relative h-44 border-b-2 border-light-on-surface">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDwX4LryCibGSrG61goruJaj8Je_H1CLpDkoTvxp2y4GreAg4NRckHLddIhpF6IBSE9qDx-D4e69qV29MdESH8oSOYm2SAh1VHOzjkx8k3AfHOrQ_cqphhOsByfnZseYcnIm625ruE9oG8X-BV31ybG5vyMUqXfKAQZxeSSeomsPluLmUinWk64fIVvRUzotVdJYqNr3oPPwRKJa-ni2s87Usl5KROBl44QybjGUCu6WWut2z_cgOND0w" alt="Students collaborating at AI Builders Hackathon" class="w-full h-full object-cover">
+                <span data-design-text-token="label-md" class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-on-surface font-label text-label-md">Tech</span>
+              </div>
+              <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+                <div class="flex items-start justify-between gap-gutter-sm">
+                  <div>
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Fri, Dec 11 · 7:00 PM</span>
+                    <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface mt-0.5">AI Builders Hackathon</h3>
+                  </div>
+                  <span data-design-text-token="mono-sm" class="seat-counter font-mono text-mono-sm px-2.5 py-1 rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant tabular-nums" data-count="42" data-cap="60">42/60</span>
+                </div>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                  Engineering Hall B · Hosted by Turing Club. Overnight sprint with free espresso, API credits, and $2,000 in prizes.
+                </p>
+              </div>
+            </div>
+            <footer class="px-gutter-lg pb-gutter-lg pt-gutter-sm flex items-center justify-between gap-gutter-md border-t border-light-outline-variant/50">
+              <span data-design-text-token="label-md" class="spots-left font-label text-label-md text-light-on-surface-variant tabular-nums">18 spots left</span>
+              <button type="button" data-event-id="evt-hackathon" data-event-title="AI Builders Hackathon" data-event-time="Fri · 7:00 PM" data-registered="false" class="rsvp-btn inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2 rounded bg-light-primary text-light-on-primary border-2 border-light-on-surface shadow-[2px_2px_0px_0px_#1A1B23] hover:bg-light-primary-container hover:-translate-x-0.5 hover:-translate-y-0.5 transition-transform duration-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Grab Your Spot</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Card 2: Midnight Ramen Social -->
+          <article data-category="social" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="event-card h-full bg-light-surface-container-lowest border-2 border-light-on-surface rounded-md overflow-hidden shadow-[4px_4px_0px_0px_#1A1B23] flex flex-col justify-between">
+            <div>
+              <div class="relative h-44 border-b-2 border-light-on-surface">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrB6kVxkXjyEYsZzfZlQiCgQQaZmJ63b9fLLPsYnHVKuItPHzV9f3ScwOajEsPB7Ll9j27hVGy5BkwcwcOnO5Caz40jmGxn8FOK2iG_sk8G0v7jaGazOZ8HutTdxfgG4E-OWtPC1ffxpfI7Ep-9LAWsJGUR76mT8Un59GgODjou1UbNh8K1jDd1UKnm7uHKQC9W5IYlgjBPKl0T5F_rGL8LlLHHLu3ov-GIjP-V_p5vau7s3tl0" alt="Steaming bowls of ramen at Midnight Ramen Social" class="w-full h-full object-cover">
+                <span data-design-text-token="label-md" class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-accent text-light-on-secondary-container border border-light-on-surface font-label text-label-md">Filling Fast</span>
+              </div>
+              <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+                <div class="flex items-start justify-between gap-gutter-sm">
+                  <div>
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Sat, Dec 12 · 10:30 PM</span>
+                    <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface mt-0.5">Midnight Ramen Social</h3>
+                  </div>
+                  <span data-design-text-token="mono-sm" class="seat-counter font-mono text-mono-sm px-2.5 py-1 rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant tabular-nums" data-count="88" data-cap="100">88/100</span>
+                </div>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                  Student Union Courtyard · Hosted by Asian Student Alliance. Custom broth bar, lo-fi vinyl sets, and board games.
+                </p>
+              </div>
+            </div>
+            <footer class="px-gutter-lg pb-gutter-lg pt-gutter-sm flex items-center justify-between gap-gutter-md border-t border-light-outline-variant/50">
+              <span data-design-text-token="label-md" class="spots-left font-label text-label-md text-warning tabular-nums">12 spots left</span>
+              <button type="button" data-event-id="evt-ramen" data-event-title="Midnight Ramen Social" data-event-time="Sat · 10:30 PM" data-registered="false" class="rsvp-btn inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2 rounded bg-light-primary text-light-on-primary border-2 border-light-on-surface shadow-[2px_2px_0px_0px_#1A1B23] hover:bg-light-primary-container hover:-translate-x-0.5 hover:-translate-y-0.5 transition-transform duration-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Grab Your Spot</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Card 3: Autonomous Robotics Demo Day -->
+          <article data-category="tech" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="event-card h-full bg-light-surface-container-lowest border-2 border-light-on-surface rounded-md overflow-hidden shadow-[4px_4px_0px_0px_#1A1B23] flex flex-col justify-between">
+            <div>
+              <div class="relative h-44 border-b-2 border-light-on-surface">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAk3u46W_mzvxhkEWVPCJ2r6NzMTmA5LuIj0DiDolvJrAml_zGt9PMnMCHytr1su_biC6keS-XL8FpO87RqIfiTTfSsKl5onEASjDx7UAfISTjRViidqv0nh-jmaWT8qyzK-ql9Z_9OaY9Cjj1P5yP_02bYTTaK_6o9zdOoNdVb3nd8fPAtcyt3VLI9uz3nvqkmPj1ZZscEVWenN14klCex0gwHalvurpcBw4ttC-VF8IT5T3ChpCiO" alt="Autonomous rover on university lab workbench" class="w-full h-full object-cover">
+                <span data-design-text-token="label-md" class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-on-surface font-label text-label-md">Tech</span>
+              </div>
+              <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+                <div class="flex items-start justify-between gap-gutter-sm">
+                  <div>
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Mon, Dec 14 · 3:30 PM</span>
+                    <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface mt-0.5">Autonomous Robotics Demo Day</h3>
+                  </div>
+                  <span data-design-text-token="mono-sm" class="seat-counter font-mono text-mono-sm px-2.5 py-1 rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant tabular-nums" data-count="31" data-cap="50">31/50</span>
+                </div>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                  Innovation Lab 204 · Hosted by Robotics Guild. Live rover obstacle trials and Q&amp;A with senior capstone leads.
+                </p>
+              </div>
+            </div>
+            <footer class="px-gutter-lg pb-gutter-lg pt-gutter-sm flex items-center justify-between gap-gutter-md border-t border-light-outline-variant/50">
+              <span data-design-text-token="label-md" class="spots-left font-label text-label-md text-light-on-surface-variant tabular-nums">19 spots left</span>
+              <button type="button" data-event-id="evt-robotics" data-event-title="Robotics Demo Day" data-event-time="Mon · 3:30 PM" data-registered="false" class="rsvp-btn inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2 rounded bg-light-primary text-light-on-primary border-2 border-light-on-surface shadow-[2px_2px_0px_0px_#1A1B23] hover:bg-light-primary-container hover:-translate-x-0.5 hover:-translate-y-0.5 transition-transform duration-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Grab Your Spot</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Card 4: Design Critique & Acoustic Jam -->
+          <article data-category="music" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="event-card h-full bg-light-surface-container-lowest border-2 border-light-on-surface rounded-md overflow-hidden shadow-[4px_4px_0px_0px_#1A1B23] flex flex-col justify-between">
+            <div>
+              <div class="h-44 border-b-2 border-light-on-surface bg-light-surface-container flex items-center justify-center p-gutter-lg">
+                <div class="flex flex-col items-center gap-gutter-sm text-center">
+                  <span class="w-12 h-12 rounded-full bg-light-primary text-light-on-primary border-2 border-light-on-surface flex items-center justify-center">
+                    <span class="material-symbols-outlined text-[24px]" aria-hidden="true">music_note</span>
+                  </span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Arts Annex 102 · Open Mic</span>
+                </div>
+              </div>
+              <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+                <div class="flex items-start justify-between gap-gutter-sm">
+                  <div>
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Tue, Dec 15 · 6:00 PM</span>
+                    <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface mt-0.5">Design Critique &amp; Acoustic Jam</h3>
+                  </div>
+                  <span data-design-text-token="mono-sm" class="seat-counter font-mono text-mono-sm px-2.5 py-1 rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant tabular-nums" data-count="19" data-cap="35">19/35</span>
+                </div>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                  Arts Annex 102 · Hosted by Campus Collective. Bring portfolio pieces for rapid feedback followed by unplugged sets.
+                </p>
+              </div>
+            </div>
+            <footer class="px-gutter-lg pb-gutter-lg pt-gutter-sm flex items-center justify-between gap-gutter-md border-t border-light-outline-variant/50">
+              <span data-design-text-token="label-md" class="spots-left font-label text-label-md text-light-on-surface-variant tabular-nums">16 spots left</span>
+              <button type="button" data-event-id="evt-acoustic" data-event-title="Design &amp; Acoustic Jam" data-event-time="Tue · 6:00 PM" data-registered="false" class="rsvp-btn inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2 rounded bg-light-primary text-light-on-primary border-2 border-light-on-surface shadow-[2px_2px_0px_0px_#1A1B23] hover:bg-light-primary-container hover:-translate-x-0.5 hover:-translate-y-0.5 transition-transform duration-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Grab Your Spot</span>
+              </button>
+            </footer>
+          </article>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // Role switcher navigation
+    document.getElementById('role-switcher').addEventListener('change', function (e) {
+      var role = e.target.value;
+      if (role === 'organizer') window.location.href = '../organizer-studio/OrganizerStudio.html';
+      if (role === 'admin') window.location.href = '../admin-reports/AdminReports.html';
+    });
+
+    // Database ID switcher (users.id + users.email)
+    document.getElementById('db-id-select').addEventListener('change', function (e) {
+      var opt = e.target.options[e.target.selectedIndex];
+      document.getElementById('active-student-name').textContent = opt.getAttribute('data-email');
+      document.getElementById('active-student-id').textContent = opt.value;
+      document.getElementById('streak-count').textContent = opt.getAttribute('data-streak') + '-Wk Streak';
+      document.getElementById('api-status-pill').textContent = 'GET /api/me/registrations · 200 OK';
+    });
+
+    // Category filter chips
+    document.querySelectorAll('.cat-chip').forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        document.querySelectorAll('.cat-chip').forEach(function (c) {
+          c.classList.remove('bg-light-primary', 'text-light-on-primary');
+          c.classList.add('bg-light-surface-container', 'text-light-on-surface');
+        });
+        chip.classList.remove('bg-light-surface-container', 'text-light-on-surface');
+        chip.classList.add('bg-light-primary', 'text-light-on-primary');
+        var cat = chip.getAttribute('data-cat');
+        document.querySelectorAll('.event-card').forEach(function (card) {
+          if (cat === 'all' || card.getAttribute('data-category') === cat) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // One-click POST /api/registrations (201 Created / 409 Conflict)
+    document.querySelectorAll('.rsvp-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var isReg = btn.getAttribute('data-registered') === 'true';
+        var card = btn.closest('.event-card');
+        var counter = card ? card.querySelector('.seat-counter') : null;
+        var spotsLeftEl = card ? card.querySelector('.spots-left') : null;
+        var scheduleList = document.getElementById('my-schedule-list');
+        var evtId = btn.getAttribute('data-event-id');
+        var evtTitle = btn.getAttribute('data-event-title');
+        var apiPill = document.getElementById('api-status-pill');
+
+        if (!isReg) {
+          btn.setAttribute('data-registered', 'true');
+          btn.className = 'rsvp-btn inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2 rounded bg-success-container text-on-success-container border-2 border-success font-label text-label-lg transition-colors duration-state-change';
+          btn.innerHTML = '<span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span><span>Registered</span>';
+          apiPill.textContent = 'POST /api/registrations · 201 Created';
+          if (counter) {
+            var c = parseInt(counter.getAttribute('data-count'), 10) + 1;
+            var cap = parseInt(counter.getAttribute('data-cap'), 10);
+            counter.setAttribute('data-count', c);
+            counter.textContent = c + '/' + cap;
+            if (spotsLeftEl) spotsLeftEl.textContent = (cap - c) + ' spots left';
+          }
+          var li = document.createElement('li');
+          li.setAttribute('data-sched-id', evtId);
+          li.className = 'p-2.5 rounded bg-light-surface-container-lowest border border-light-on-surface flex items-center justify-between gap-gutter-sm';
+          li.innerHTML = '<div><p class="font-label text-label-lg text-light-on-surface">' + evtTitle + '</p><p class="font-mono text-mono-sm text-light-on-surface-variant">' + new Date().toISOString().slice(0, 16) + 'Z</p></div><span class="material-symbols-outlined text-[18px] text-success" aria-hidden="true">check_circle</span>';
+          scheduleList.appendChild(li);
+        } else {
+          apiPill.textContent = 'POST /api/registrations · 409 Conflict (Already Registered)';
+          btn.setAttribute('data-registered', 'false');
+          btn.className = 'rsvp-btn inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2 rounded bg-light-primary text-light-on-primary border-2 border-light-on-surface shadow-[2px_2px_0px_0px_#1A1B23] hover:bg-light-primary-container hover:-translate-x-0.5 hover:-translate-y-0.5 transition-transform duration-state-change';
+          btn.innerHTML = '<span class="font-label text-label-lg">Grab Your Spot</span>';
+          if (counter) {
+            var c2 = parseInt(counter.getAttribute('data-count'), 10) - 1;
+            var cap2 = parseInt(counter.getAttribute('data-cap'), 10);
+            counter.setAttribute('data-count', c2);
+            counter.textContent = c2 + '/' + cap2;
+            if (spotsLeftEl) spotsLeftEl.textContent = (cap2 - c2) + ' spots left';
+          }
+          var existing = scheduleList.querySelector('[data-sched-id="' + evtId + '"]');
+          if (existing) existing.remove();
+        }
+        document.getElementById('rsvp-total-badge').textContent = scheduleList.children.length;
+      });
+    });
+  </script>
+
+
+</body></html>

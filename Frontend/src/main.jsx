@@ -1,6 +1,6 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { Activity, ArrowDownRight, ArrowUpRight, CalendarDays, Check, ChevronDown, CircleHelp, Compass, ExternalLink, LayoutDashboard, MapPin, Menu, Plus, Search, ShieldAlert, Sparkles, Ticket, Users, X } from 'lucide-react';
+import { Activity, ArrowDownRight, ArrowUpRight, CalendarDays, Check, ChevronDown, CircleHelp, Compass, ExternalLink, Heart, LayoutDashboard, MapPin, Menu, Plus, Search, ShieldAlert, Sparkles, Ticket, Users, X } from 'lucide-react';
 import './styles.css';
 
 const API = 'https://campus-connect-98ux.onrender.com/api';
@@ -32,7 +32,14 @@ function App() {
   const [role, setRole] = useState('student');
   const [organizerChoice, setOrganizerChoice] = useState('');
   const [events, setEvents] = useState([]);
-  const [registrations, setRegistrations] = useState(null);
+  const registrations = [];
+  const [savedEvents, setSavedEvents] = useState(() => {
+    try {
+      const stored = JSON.parse(localStorage.getItem('campuspulse:saved-events') || '[]');
+      return Array.isArray(stored) ? stored.filter((id) => typeof id === 'string') : [];
+    }
+    catch { return []; }
+  });
   const [attendees, setAttendees] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -40,8 +47,10 @@ function App() {
   const [selected, setSelected] = useState(null);
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState('All events');
+  const [sort, setSort] = useState('featured');
   const [view, setView] = useState('events');
   const [mobileMenu, setMobileMenu] = useState(false);
+  const searchRef = useRef(null);
   const organizerIds = useMemo(() => [...new Set(events.map((event) => event.organizer_id).filter(Boolean))], [events]);
   const activeOrganizerId = organizerIds.includes(organizerChoice) ? organizerChoice : organizerIds[0] || '';
 
@@ -55,36 +64,39 @@ function App() {
   useEffect(() => { loadEvents(); }, [loadEvents]);
   useEffect(() => { setView('events'); setNotice(''); }, [role]);
   useEffect(() => {
-    if (role !== 'student') return;
-    request('/me/registrations').then((data) => setRegistrations(Array.isArray(data) ? data : (data.registrations || data.data || []))).catch((e) => {
-      if (e.status === 401) setNotice('My registrations needs a Bearer token. Authentication is not enabled in this frontend.');
-    });
-  }, [role]);
-
-  const filteredEvents = useMemo(() => events.filter((event) => {
-    const title = safeTitle(event).toLowerCase();
-    const matchesQuery = title.includes(query.toLowerCase()) || (event.status || '').toLowerCase().includes(query.toLowerCase());
-    const matchesState = filter === 'All events' || (filter === 'Open' ? event.status === 'open' : event.status !== 'open');
+    try { localStorage.setItem('campuspulse:saved-events', JSON.stringify(savedEvents)); }
+    catch { /* Saved events remain usable for the current session if storage is unavailable. */ }
+  }, [savedEvents]);
+  useEffect(() => {
+    const onShortcut = (event) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault(); searchRef.current?.focus();
+      }
+    };
+    window.addEventListener('keydown', onShortcut);
+    return () => window.removeEventListener('keydown', onShortcut);
+  }, []);
+  const filteredEvents = useMemo(() => {
+    const matches = events.filter((event) => {
+    const searchText = `${safeTitle(event)} ${event.status || ''} ${event.organizer_id || ''}`.toLowerCase();
+    const matchesQuery = searchText.includes(query.toLowerCase());
+    const matchesState = filter === 'Saved' ? savedEvents.includes(event.id) : filter === 'All events' || (filter === 'Open' ? event.status === 'open' : event.status !== 'open');
     const matchesHosted = view !== 'hosted' || event.organizer_id === activeOrganizerId;
     return matchesQuery && matchesState && matchesHosted;
-  }), [events, filter, activeOrganizerId, query, view]);
+    });
+    if (sort === 'title') matches.sort((a, b) => safeTitle(a).localeCompare(safeTitle(b)));
+    if (sort === 'capacity') matches.sort((a, b) => (b.capacity ?? -1) - (a.capacity ?? -1));
+    return matches;
+  }, [events, filter, activeOrganizerId, query, savedEvents, sort, view]);
+
+  const toggleSaved = (eventId) => setSavedEvents((current) => current.includes(eventId) ? current.filter((id) => id !== eventId) : [...current, eventId]);
 
   const showEvent = async (event) => {
     setSelected({ ...event, loadingDetail: true });
     try { setSelected(await request(`/events/${encodeURIComponent(event.id)}`)); }
     catch (e) { setSelected({ ...event, detailError: e.message }); }
   };
-  const register = async (event) => {
-    setNotice('');
-    try {
-      await request('/registrations', { method: 'POST', body: JSON.stringify({ event_id: event.id }) });
-      setNotice('You’re registered.');
-      const mine = await request('/me/registrations');
-      setRegistrations(Array.isArray(mine) ? mine : (mine.registrations || mine.data || []));
-    } catch (e) {
-      setNotice(e.status === 401 ? 'Registration needs a Bearer token. Authentication is not enabled in this frontend.' : e.message);
-    }
-  };
+  const register = () => setNotice('Sign-in is required to register, and sign-in is not available in this frontend yet.');
   const loadAttendees = async (event) => {
     setNotice(''); setAttendees([]); setSelected({ ...event, attendeeLoading: true });
     try {
@@ -122,31 +134,31 @@ function App() {
 
       {(notice || error) && <div className={`notice ${error ? 'notice-error' : ''}`} role="status"><ShieldAlert size={17}/><span>{error || notice}</span><button onClick={() => { setNotice(''); setError(''); }} aria-label="Dismiss"><X size={15}/></button></div>}
 
-      {role === 'student' && <section className="student-strip"><div className="streak-card"><span className="streak-icon"><Compass size={18}/></span><div><strong>Explore your campus</strong><span>Browse public events from the live API.</span></div><span className="streak-number">LIVE</span></div><div className="mini-stat"><span className="mini-stat-icon"><Ticket size={17}/></span><div><strong>{registrations ? registrations.length : '—'}</strong><span>My registrations</span></div></div><div className="mini-stat"><span className="mini-stat-icon blue-icon"><CalendarDays size={17}/></span><div><strong>{events.length}</strong><span>Campus events</span></div></div></section>}
+      {role === 'student' && <section className="student-strip"><div className="streak-card"><span className="streak-icon"><Compass size={18}/></span><div><strong>Explore your campus</strong><span>Browse public events from the live API.</span></div><span className="streak-number">LIVE</span></div><div className="mini-stat"><span className="mini-stat-icon"><Ticket size={17}/></span><div><strong>—</strong><span>Sign-in required</span></div></div><div className="mini-stat"><span className="mini-stat-icon blue-icon"><CalendarDays size={17}/></span><div><strong>{events.length}</strong><span>Campus events</span></div></div></section>}
 
-      {role === 'organizer' && <section className="organizer-panel"><div className="panel-top"><div><div className="eyebrow">ORGANIZER WORKSPACE</div><h2>Your events, all in one place</h2></div><span className="count-chip">{events.filter(e => e.organizer_id === activeOrganizerId).length} hosted</span></div><div className="create-callout"><div className="create-icon"><Plus size={19}/></div><div><strong>Ready to host something?</strong><p>The documented API has no event-creation endpoint. Existing events and attendee lists load from the live API.</p></div><span className="api-only-tag">READ ONLY</span></div></section>}
+      {role === 'organizer' && <section className="organizer-panel"><div className="panel-top"><div><div className="eyebrow">ORGANIZER WORKSPACE</div><h2>Explore events by organizer</h2></div><span className="count-chip">{events.filter(e => e.organizer_id === activeOrganizerId).length} hosted</span></div><div className="create-callout"><div className="create-icon"><Plus size={19}/></div><div><strong>Event tools are view only</strong><p>Sign-in and event creation aren’t available here yet. Use the organizer selector to explore public events and protected attendee lists.</p></div><span className="api-only-tag">PUBLIC DATA</span></div></section>}
 
-      {role === 'admin' && <section className="admin-summary"><div className="panel-top"><div><div className="eyebrow">CAMPUS OVERVIEW</div><h2>Campus event reports</h2></div><span className="count-chip">Live event data</span></div><div className="summary-grid"><div className="summary-card"><span>Total events</span><strong>{events.length}</strong><small><Activity size={14}/> From the live API</small></div><div className="summary-card"><span>Open for registration</span><strong>{events.filter(e => e.status === 'open').length}</strong><small><ArrowUpRight size={14}/> Events marked open</small></div><div className="summary-card"><span>At capacity</span><strong>{events.filter(e => e.status !== 'open').length}</strong><small><ArrowDownRight size={14}/> Closed or full</small></div></div></section>}
+      {role === 'admin' && <section className="admin-summary"><div className="panel-top"><div><div className="eyebrow">CAMPUS OVERVIEW</div><h2>Campus event reports</h2></div><span className="count-chip">Live event data</span></div><div className="summary-grid"><div className="summary-card"><span>Total events</span><strong>{events.length}</strong><small><Activity size={14}/> From the live API</small></div><div className="summary-card"><span>Open for registration</span><strong>{events.filter(e => e.status === 'open').length}</strong><small><ArrowUpRight size={14}/> Events marked open</small></div><div className="summary-card"><span>Closed events</span><strong>{events.filter(e => e.status !== 'open').length}</strong><small><ArrowDownRight size={14}/> Not open for registration</small></div></div></section>}
 
       <section className="events-section">
-        <div className="section-heading"><div><div className="eyebrow">{role === 'student' ? 'MADE FOR YOUR CAMPUS' : role === 'organizer' ? 'EVENT DIRECTORY' : 'CAMPUS-WIDE'}</div><h2>{view === 'hosted' ? 'Your hosted events' : role === 'student' ? 'Upcoming campus events' : 'All campus events'} <span className="heading-count">{events.length}</span></h2></div><button className="filter-button" onClick={loadEvents}><Activity size={15}/> Refresh</button></div>
-        <div className="toolbar"><div className="search-box"><Search size={17}/><input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search events…" aria-label="Search events"/><kbd>⌘ K</kbd></div><div className="filter-tabs">{['All events', 'Open', 'Closed'].map((option) => <button key={option} className={filter === option ? 'filter-tab selected' : 'filter-tab'} onClick={() => setFilter(option)}>{option}</button>)}</div></div>
-        {loading ? <div className="event-grid">{[1,2,3,4,5,6].map((n) => <div className="event-skeleton" key={n}><div/><span/><span/></div>)}</div> : filteredEvents.length ? <div className="event-grid">{filteredEvents.map((event, index) => <EventCard key={event.id} event={event} index={index} role={role} registered={isRegistered(event.id)} onOpen={() => showEvent(event)} onAttendees={() => loadAttendees(event)}/>)}</div> : <div className="empty-state"><span className="empty-icon"><Search/></span><h3>{error ? 'We couldn’t load events' : 'No events match that search'}</h3><p>{error ? 'Check your connection to the campus events API, then try again.' : 'Try another search or switch the filter.'}</p><button className="button secondary" onClick={loadEvents}>Try again</button></div>}
+        <div className="section-heading"><div><div className="eyebrow">{role === 'student' ? 'MADE FOR YOUR CAMPUS' : role === 'organizer' ? 'EVENT DIRECTORY' : 'CAMPUS-WIDE'}</div><h2>{view === 'hosted' ? 'Events by selected organizer' : role === 'student' ? 'Upcoming campus events' : 'All campus events'} <span className="heading-count">{filteredEvents.length}</span></h2></div><button className="filter-button" onClick={loadEvents} disabled={loading}><Activity size={15}/> {loading ? 'Refreshing…' : 'Refresh'}</button></div>
+        <div className="toolbar"><div className="search-box"><Search size={17}/><input ref={searchRef} value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search title, status, or organizer…" aria-label="Search events"/><kbd>⌘ K</kbd></div><div className="toolbar-options"><div className="filter-tabs">{['All events', 'Open', 'Closed', 'Saved'].map((option) => <button key={option} className={filter === option ? 'filter-tab selected' : 'filter-tab'} onClick={() => setFilter(option)}>{option}{option === 'Saved' && <span className="tab-count">{savedEvents.length}</span>}</button>)}</div><label className="sort-control"><span>Sort</span><select aria-label="Sort events" value={sort} onChange={(e) => setSort(e.target.value)}><option value="featured">Featured</option><option value="title">Title A–Z</option><option value="capacity">Capacity</option></select><ChevronDown size={13}/></label></div></div>
+        {loading ? <div className="event-grid">{[1,2,3,4,5,6].map((n) => <div className="event-skeleton" key={n}><div/><span/><span/></div>)}</div> : filteredEvents.length ? <div className="event-grid">{filteredEvents.map((event, index) => <EventCard key={event.id} event={event} index={index} role={role} registered={isRegistered(event.id)} saved={savedEvents.includes(event.id)} onSave={() => toggleSaved(event.id)} onOpen={() => showEvent(event)} onAttendees={() => loadAttendees(event)}/>)}</div> : <div className="empty-state"><span className="empty-icon"><Search/></span><h3>{error ? 'We couldn’t load events' : filter === 'Saved' ? 'No saved events yet' : 'No events match that search'}</h3><p>{error ? 'Check your connection to the campus events API, then try again.' : filter === 'Saved' ? 'Tap the heart on any event to keep it close.' : 'Try another search or switch the filter.'}</p><button className="button secondary" onClick={filter === 'Saved' ? () => setFilter('All events') : loadEvents}>{filter === 'Saved' ? 'Explore events' : 'Try again'}</button></div>}
         <div className="data-note"><span className="status-dot"/> Showing live data from Campus Connect <span>·</span> {events.length} events</div>
       </section>
 
-      {role === 'admin' && <section className="reports-table"><div className="section-heading"><div><div className="eyebrow">EVENT PERFORMANCE & AUDIT</div><h2>Event status report</h2></div></div><div className="table-wrap"><table><thead><tr><th>Event</th><th>Organizer ID</th><th>Capacity</th><th>Status</th></tr></thead><tbody>{events.slice(0, 8).map(e => <tr key={e.id}><td>{safeTitle(e)}</td><td className="mono">{shortId(e.organizer_id)}</td><td>{e.capacity ?? '—'}</td><td><span className={`status-pill ${e.status === 'open' ? 'open' : ''}`}>{e.status || 'unknown'}</span></td></tr>)}</tbody></table></div><p className="report-note"><CircleHelp size={14}/> Registration and check-in analytics need protected routes that aren’t available without a Bearer token.</p></section>}
+      {role === 'admin' && <section className="reports-table"><div className="section-heading"><div><div className="eyebrow">EVENT PERFORMANCE & AUDIT</div><h2>Event status report</h2></div></div><div className="table-wrap"><table><thead><tr><th>Event</th><th>Organizer ID</th><th>Capacity</th><th>Status</th></tr></thead><tbody>{events.slice(0, 8).map(e => <tr key={e.id}><td>{safeTitle(e)}</td><td className="mono">{shortId(e.organizer_id)}</td><td>{e.capacity ?? '—'}</td><td><span className={`status-pill ${e.status === 'open' ? 'open' : ''}`}>{e.status || 'unknown'}</span></td></tr>)}</tbody></table></div><p className="report-note"><CircleHelp size={14}/> Registration and check-in analytics require sign-in, which isn’t available in this frontend yet.</p></section>}
     </main>
     <footer><a className="brand footer-brand" href="#home"><span className="brand-mark">✳</span><span>Campus<span className="brand-light">Pulse</span></span></a><span>Made for the moments between classes.</span><span className="footer-live"><span className={`status-dot ${error ? 'offline-dot' : ''}`}/>{error ? 'Campus Connect is unavailable' : 'Connected to Campus Connect'}</span></footer>
 
-    {selected && <div className="modal-backdrop" onMouseDown={(e) => { if (e.target === e.currentTarget) setSelected(null); }}><section className="event-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><button className="modal-close" onClick={() => setSelected(null)} aria-label="Close"><X/></button><div className={`modal-art ${themes[Math.abs(events.findIndex(e => e.id === selected.id)) % themes.length]?.cls || 'lavender'}`}><span>✳</span><small>CAMPUSPULSE EVENT</small></div><div className="modal-content"><div className="eyebrow">EVENT DETAILS</div><h2 id="modal-title">{safeTitle(selected)}</h2>{selected.loadingDetail && <p className="detail-loading">Loading the latest event details…</p>}<div className="detail-list"><div><Users size={17}/><span>Hosted by <b className="mono">{shortId(selected.organizer_id)}</b></span></div><div><Ticket size={17}/><span>Capacity <b>{selected.capacity ?? 'Not specified'}</b></span></div><div><Activity size={17}/><span>Status <b className={`status-pill ${selected.status === 'open' ? 'open' : ''}`}>{selected.status || 'unknown'}</b></span></div></div>{selected.detailError && <p className="detail-error">Couldn’t refresh event details: {selected.detailError}</p>}{selected.showAttendees && <div className="attendee-list"><strong>Attendees</strong>{attendees.length ? attendees.map((a, i) => <div key={a.id || i}>{a.name || a.email || a.user_id || 'Registered attendee'}</div>) : <p>No registration records returned.</p>}</div>}{selected.attendeeError && <p className="detail-error">Attendee list unavailable: {selected.attendeeError}</p>}<div className="modal-actions">{role === 'student' ? <button className="button primary" onClick={() => register(selected)}><Ticket size={16}/>{isRegistered(selected.id) ? 'Registered' : 'Register for event'}</button> : <button className="button secondary" onClick={() => loadAttendees(selected)}><Users size={16}/> View attendees</button>}<span className="mono event-id">ID {shortId(selected.id)}</span></div></div></section></div>}
+    {selected && <div className="modal-backdrop" onMouseDown={(e) => { if (e.target === e.currentTarget) setSelected(null); }}><section className="event-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><button className="modal-close" onClick={() => setSelected(null)} aria-label="Close"><X/></button><div className={`modal-art ${themes[Math.abs(events.findIndex(e => e.id === selected.id)) % themes.length]?.cls || 'lavender'}`}><span>✳</span><small>CAMPUSPULSE EVENT</small></div><div className="modal-content"><div className="eyebrow">EVENT DETAILS</div><h2 id="modal-title">{safeTitle(selected)}</h2>{selected.loadingDetail && <p className="detail-loading">Loading the latest event details…</p>}<div className="detail-list"><div><Users size={17}/><span>Hosted by <b className="mono">{shortId(selected.organizer_id)}</b></span></div><div><Ticket size={17}/><span>Capacity <b>{selected.capacity ?? 'Not specified'}</b></span></div><div><Activity size={17}/><span>Status <b className={`status-pill ${selected.status === 'open' ? 'open' : ''}`}>{selected.status || 'unknown'}</b></span></div></div>{selected.detailError && <p className="detail-error">Couldn’t refresh event details: {selected.detailError}</p>}{selected.showAttendees && <div className="attendee-list"><strong>Attendees</strong>{attendees.length ? attendees.map((a, i) => <div key={a.id || i}>{a.name || a.email || a.user_id || 'Registered attendee'}</div>) : <p>No registration records returned.</p>}</div>}{selected.attendeeError && <p className="detail-error">Attendee list unavailable: {selected.attendeeError}</p>}<div className="modal-actions">{role === 'student' ? <button className="button primary" onClick={() => register(selected)} disabled={isRegistered(selected.id) || selected.status !== 'open'}><Ticket size={16}/>{isRegistered(selected.id) ? 'Registered' : selected.status !== 'open' ? 'Registration closed' : 'Sign-in required to register'}</button> : <button className="button secondary" onClick={() => loadAttendees(selected)}><Users size={16}/> View attendees</button>}<span className="mono event-id">ID {shortId(selected.id)}</span></div></div></section></div>}
   </div>;
 }
 
-function EventCard({ event, index, role, registered, onOpen, onAttendees }) {
+function EventCard({ event, index, role, registered, saved, onSave, onOpen, onAttendees }) {
   const theme = themes[index % themes.length];
   const open = event.status === 'open';
-  return <article className="event-card"><button className={`event-art ${theme.cls}`} onClick={onOpen} aria-label={`View ${safeTitle(event)}`}><span className="art-symbol">{theme.icon}</span><span className="art-label">{theme.kind}</span><span className="art-orbit orbit-one"/><span className="art-orbit orbit-two"/></button><div className="event-card-body"><div className="event-meta"><span className={`status-pill ${open ? 'open' : ''}`}><span className="status-dot"/>{open ? 'Open' : (event.status || 'Closed')}</span><span className="capacity-label"><Users size={13}/> {event.capacity ?? '—'} spots</span></div><button className="event-title" onClick={onOpen}>{safeTitle(event)}</button><div className="event-subline"><span><MapPin size={14}/> Campus event</span><span><CalendarDays size={14}/> Details</span></div><div className="event-card-bottom"><span className="organizer-caption">BY <span className="mono">{shortId(event.organizer_id)}</span></span><div className="card-actions">{role === 'student' && <button className={registered ? 'button small registered' : 'button small primary'} disabled={!open || registered} onClick={onOpen}>{registered ? <><Check size={14}/> Going</> : 'Details'}</button>}{role !== 'student' && <button className="icon-button" onClick={onAttendees} title="View attendees"><Users size={16}/></button>}<button className="arrow-button" onClick={onOpen} aria-label="Event details"><ExternalLink size={15}/></button></div></div></div></article>;
+  return <article className="event-card"><div className={`event-art ${theme.cls}`}><button className="art-open" onClick={onOpen} aria-label={`View ${safeTitle(event)}`}><span className="art-symbol">{theme.icon}</span><span className="art-label">{theme.kind}</span><span className="art-orbit orbit-one"/><span className="art-orbit orbit-two"/></button><button className={`save-button ${saved ? 'saved' : ''}`} onClick={onSave} aria-label={saved ? 'Remove saved event' : 'Save event'} title={saved ? 'Remove saved event' : 'Save event'}><Heart size={17} fill={saved ? 'currentColor' : 'none'}/></button></div><div className="event-card-body"><div className="event-meta"><span className={`status-pill ${open ? 'open' : ''}`}><span className="status-dot"/>{open ? 'Open' : (event.status || 'Closed')}</span><span className="capacity-label"><Users size={13}/> {event.capacity ?? '—'} spots</span></div><button className="event-title" onClick={onOpen}>{safeTitle(event)}</button><div className="event-subline"><span><MapPin size={14}/> Campus event</span><span><CalendarDays size={14}/> Details</span></div><div className="event-card-bottom"><span className="organizer-caption">BY <span className="mono">{shortId(event.organizer_id)}</span></span><div className="card-actions">{role === 'student' && <button className={registered ? 'button small registered' : 'button small primary'} disabled={!open || registered} onClick={onOpen}>{registered ? <><Check size={14}/> Going</> : 'Details'}</button>}{role !== 'student' && <button className="icon-button" onClick={onAttendees} title="View attendees"><Users size={16}/></button>}<button className="arrow-button" onClick={onOpen} aria-label="Event details"><ExternalLink size={15}/></button></div></div></div></article>;
 }
 
 createRoot(document.getElementById('root')).render(<React.StrictMode><App/></React.StrictMode>);
