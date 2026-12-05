@@ -18,8 +18,8 @@ begin
 end;
 $$;
 
-drop trigger if exists on_auth_user_created on auth.users;
-create trigger on_auth_user_created
+drop trigger if exists campus_connect_on_auth_user_created on auth.users;
+create trigger campus_connect_on_auth_user_created
     after insert on auth.users
     for each row execute procedure public.handle_new_auth_user();
 
